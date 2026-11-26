@@ -7,7 +7,8 @@ when set).
 
 It is deterministic: the same fixed line, byte for byte, on every
 run, with no network and no input. The line is 58 characters, inside
-the gate of 1 to 140 characters, and holds no trailing newline.
+the gate of 1 to 140 characters, and holds no trailing newline:
+on an exact tie the smaller text places first, so no byte is wasted.
 """
 
 import os
@@ -22,6 +23,8 @@ def main() -> int:
         raise SystemExit("entry is outside the 1-140 character gate")
     if "\n" in ENTRY:
         raise SystemExit("entry must be a single line")
+    if ENTRY != ENTRY.strip():
+        raise SystemExit("entry must not start or end with whitespace")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
